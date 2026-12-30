@@ -33,6 +33,25 @@ Kurulum ya da derleme yok, düz HTML ve JavaScript.
 - Açılışta menü gelir ve il seçmek zorunludur.
 - İl bulma modu bilerek kaldırıldı, benzeri çok. Oyunun farkı ilçeler.
 
+## Puan
+
+- Her il en çok 100 puan: 40'ı bitirmek, 60'ı hız için.
+- Tam hız puanı süresi `3 + n × (4 + 0,05n)` saniye (`n` ilçe sayısı). Hız puanı bunun 4 katında sıfırlanır.
+- Kesintiler: ipucu başına %10, yanlış başına %5, sınırlar açıksa %30.
+- Harita sıfırlanınca ya da baştan başlatılınca kesintiler silinmez, il tamamlanana kadar taşınır (`pm`, `ph`). Tamamlanmış ili tekrar oynamak temiz başlar. En düşük puan 10.
+- Toplam puan, her ilin en iyi puanının toplamıdır. En fazla 8.100.
+- Formül `index.html` içinde `hizli`, `CEZA` ve `puan` olarak durur.
+
+### Unvanlar
+
+Toplam puan unvanı belirler: Acemi 0, Gezgin 200, Kâşif 500, Rehber 1.000, Haritacı 2.000, Coğrafyacı 3.500, Evliya Çelebi 5.500, Türkiye Ustası 7.300. Son unvan için İstanbul, Ankara ve İzmir'in tamamlanmış olması da şart (`SART`). Eşikler `UNVAN` dizisinde.
+
+## Altın kenar, gösterim, paylaşma
+
+- Altın kenar: il, parça adları ve sınırlar kapalıyken baştan sona bitirilirse verilir. Puana etkisi yok.
+- İlk oyunda bir el parçanın nasıl sürükleneceğini gösterir, ilk dokunuşta kaybolur.
+- "WhatsApp'tan meydan oku" hazır mesajla WhatsApp'ı açar (`wa.me`), "Başka yolla paylaş" telefonun paylaşma ekranını açar ya da mesajı kopyalar. Bağlantının sonundaki `#trabzon` gibi ek, o ili seçili açar. Oyunu başka adrese taşırsan `index.html` içindeki `SITE` değerini değiştir.
+
 ## Kayıt
 
 İlerleme tarayıcının `localStorage` alanında, `tr-yapboz-1` anahtarında durur. Cihazlar arasında taşınmaz. Eski kayıtlar için İstanbul, Ankara ve İzmir'in anahtarları `ist`, `ank`, `izm`; diğer iller `i` + plaka (ör. `i69`).
